@@ -36,6 +36,19 @@ dialog{border:0;margin:auto auto 0;width:100%;max-width:500px;max-height:92dvh;o
 [hidden]{display:none!important}.veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:28px;background:rgba(61,21,51,.55);backdrop-filter:blur(10px);animation:veil 6.5s both}.veil p{background:var(--grad);color:#fff;border-radius:32px;padding:36px 26px;font:italic 500 25px/1.4 "Playfair Display",Georgia,serif;text-align:center}
 @keyframes up{from{transform:translateY(100%)}}@keyframes veil{0%,100%{opacity:0}15%,85%{opacity:1}}@keyframes iris{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes spin{to{transform:rotate(360deg)}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;font-size:12px;color:var(--dim)}.legend span{display:flex;align-items:center;gap:5px}.k{width:13px;height:13px;border-radius:5px}
+#name{white-space:nowrap;overflow:hidden}.head>div{min-width:0;flex:1}.head{gap:12px}.avatar{cursor:pointer}
+.tp{display:grid;grid-template-columns:1.25fr 1fr;gap:6px}.tp select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;text-align:center;text-align-last:center;font:600 17px Outfit,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #f3dbe9;border-radius:16px;padding:12px 4px}
+.when{margin-top:10px}.when>b{display:block;font-size:13px;color:var(--dim);margin-bottom:5px}
+.day.pending{background:#ffe6f3;border:2px dashed var(--hot)}.dot{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;background:#000;border:1px solid #fff;z-index:3;box-sizing:content-box}.k.dot{position:static;width:7px;height:7px}.k.pending{background:#ffe6f3;border:1.5px dashed var(--hot)}
+.vs{display:grid;grid-template-columns:1fr 1fr;text-align:center}.vs b{display:block;font-size:42px;color:var(--hot)}.vs div+div b{color:#8f7cf0}
+#crop{display:block;width:100%;max-width:300px;margin:12px auto;border-radius:50%;border:3px solid var(--pink);touch-action:none}#nudge{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}#nudge button{min-width:42px;padding:10px 12px}
+:root[data-dark]{color-scheme:dark;--ink:#ffeaf6;--dim:#c9a2bd}
+[data-dark] body{background:radial-gradient(120% 50% at 0 0,#4d1740,transparent 70%),radial-gradient(90% 50% at 100% 20%,#28235c,transparent 70%),#180b16}
+[data-dark] .card,[data-dark] nav{background:rgba(52,28,48,.9)}[data-dark] dialog{background:#26121f}
+[data-dark] button:not(.go,.fab,.day),[data-dark] input,[data-dark] textarea,[data-dark] .tp select,[data-dark] .step,[data-dark] .seg,[data-dark] .year i{background-color:#3d2038;border-color:#5b3252;color:var(--ink)}
+[data-dark] nav button:not(.fab){background:none}[data-dark] .bars button{background:none}[data-dark] .seg :checked+span{background:#5b3252}
+[data-dark] .day:not([class*=' f'],.hit,.cold,.health,.part,.missed,.pending){background:#3a1f34}[data-dark] .day.pending{background:#4a1c3a}[data-dark] .day.full,[data-dark] .day.free,[data-dark] .day.part,[data-dark] .day.health{color:#4a1030}
+[data-dark] .medal{background:radial-gradient(#341c30 55%,transparent 57%),conic-gradient(var(--hot) calc(var(--p)*1%),#5b3252 0)}
 
 /* New day designs */
 .day.full,.k.full{background:radial-gradient(circle at 30% 25%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#ffd1e8,#ff8cc6 45%,#f7a8ff 75%,#ffc2d9)!important;color:#5a1038!important}
@@ -78,14 +91,20 @@ dialog{border:0;margin:auto auto 0;width:100%;max-width:500px;max-height:92dvh;o
 <main id="view"></main><nav id="nav"></nav>
 <dialog id="day"><form id="form"><div class="grab"></div><div class="row"><h3 id="dtitle"></h3><button type="button" class="icon" id="close" aria-label="Close">✕</button></div>
 <div class="seg" role="group" aria-label="Chastity"><label><input type="radio" name="mode" value="all"><span>Locked all day</span></label><label><input type="radio" name="mode" value="part"><span>Unlocked for a time</span></label></div>
-<div id="times" class="two"><label>Unlocked from<input type="time" name="unlockStart"></label><label>Locked again<input type="time" name="unlockEnd"></label></div>
+<div id="times"><div class="when"><b>Unlocked from</b><div class="tp"><input type="hidden" name="unlockStart"><select aria-label="Unlocked from hour"></select><select aria-label="Unlocked from minute"></select></div></div><div class="when"><b>Locked again</b><div class="tp"><input type="hidden" name="unlockEnd"><select aria-label="Locked again hour"></select><select aria-label="Locked again minute"></select></div></div></div>
+<label><input type="checkbox" name="hygiene"> Hygiene unlock</label>
+<div id="hyg"><div class="when"><b>Hygiene from</b><div class="tp"><input type="hidden" name="hygStart"><select aria-label="Hygiene from hour"></select><select aria-label="Hygiene from minute"></select></div></div><div class="when"><b>Hygiene to</b><div class="tp"><input type="hidden" name="hygEnd"><select aria-label="Hygiene to hour"></select><select aria-label="Hygiene to minute"></select></div></div><p class="dim">Under 30 minutes still counts as locked.</p></div>
 <label><input type="checkbox" name="healthDay"> Health or safety day</label>
 <label id="pinrow">Keyholder PIN to unlock<input type="password" inputmode="numeric" name="pin" autocomplete="off"></label>
-<div class="two"><label>Sissygasms<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="sissygasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label><label>Sissygasm while unlocked<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="unlockedOrgasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label></div>
+<div class="two"><label>Orgasms (locked)<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="sissygasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label><label>Orgasms (unlocked)<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="unlockedOrgasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label></div>
 <label>Notes<textarea name="notes" rows="2"></textarea></label><p id="err" role="status"></p><button class="go" id="save" style="width:100%">Save day</button></form></dialog>
+<dialog id="profile" aria-label="Your profile"><div class="grab"></div><label>Your name<input id="pname" maxlength="30"></label><canvas id="crop" width="800" height="800" hidden></canvas>
+<label id="zoomrow" hidden>Drag to move. Pinch, scroll or slide to zoom.<input id="zoom" type="range" min="0.4" max="8" step="0.01"></label>
+<div id="nudge" hidden><button type="button" data-m="-30,0" aria-label="Move left">←</button><button type="button" data-m="0,-30" aria-label="Move up">↑</button><button type="button" data-m="0,30" aria-label="Move down">↓</button><button type="button" data-m="30,0" aria-label="Move right">→</button><button type="button" data-z="0.87" aria-label="Zoom out">−</button><button type="button" data-z="1.15" aria-label="Zoom in">+</button><button type="button">Reset</button></div>
+<input id="photo" type="file" accept="image/*" hidden><div class="row"><button type="button" id="photoadd">Choose photo</button><button type="button" id="photodel">Remove</button><button type="button" class="go" id="done">Done</button></div><p id="msg" role="status"></p></dialog>
 <script>const ACH=[["first_penetration", "First Penetration", "Anal penetration logged for the first time.", 250, "Special", []], ["instant", "Pathetic Preemie", "Sissygasm within the first minute of anal penetration.", 20000, "Special", ["preemie"]], ["preemie", "Already Finished", "Sissygasm within the first 2 minutes of anal penetration.", 10000, "Special", ["hair_trigger"]], ["hair_trigger", "Hair-Trigger Sissy", "Sissygasm within 5 minutes of anal penetration.", 2500, "Special", ["first_penetration"]], ["slow_burn", "Took Forever to Finish", "Sissygasm after 30 or more minutes of anal penetration.", 2500, "Special", ["first_penetration"]], ["warming_up", "Warming Up", "An anal session lasting 15 or more minutes in one day.", 500, "Special", ["first_penetration"]], ["endurance", "Held Open", "An anal session lasting 30 or more minutes in one day.", 1500, "Special", ["warming_up"]], ["marathon", "Used Like a Hole", "An anal session lasting 60 or more minutes in one day.", 5000, "Special", ["endurance"]], ["ultra_marathon", "Two Hours a Hole", "An anal session lasting 120 or more minutes in one day.", 15000, "Special", ["marathon"]], ["first_machine_ride", "First Machine Ride", "Sex machine full-speed minutes logged for the first time.", 250, "Special", []], ["warm_up", "Full Throttle", "Sex machine at full speed for 5 or more minutes in one day.", 1500, "Special", ["first_machine_ride"]], ["full_throttle", "Runaway Train", "Sex machine at full speed for 10 or more minutes in one day.", 5000, "Special", ["warm_up"]], ["redline", "Screaming, No Mercy", "Sex machine at full speed for 20 or more minutes in one day.", 10000, "Special", ["full_throttle"]], ["machine_hour", "All Gas No Brakes", "60 cumulative minutes with the sex machine at full speed.", 5000, "Special", ["full_throttle"]], ["machine_marathon", "Machine's Favorite Toy", "300 cumulative minutes with the sex machine at full speed.", 20000, "Special", ["machine_hour"]], ["machine_royalty", "Machine Royalty", "600 cumulative minutes with the sex machine at full speed.", 30000, "Special", ["machine_marathon"]], ["double_day", "Greedy Girl", "2 sissygasms in one day.", 1000, "Special", ["sissygasm_1"]], ["triple_day", "Shameless Triple", "3 sissygasms in one day.", 3000, "Special", ["double_day"]], ["sissy_streak_3", "Hat Trick", "A sissygasm on each of 3 consecutive days.", 1500, "Special", ["sissygasm_1"]], ["sissy_streak_7", "7 Gold Stars", "A sissygasm on each of 7 consecutive days.", 7500, "Special", ["sissy_streak_3"]], ["sissy_streak_14", "Daily Finishing Addict", "A sissygasm on each of 14 consecutive days.", 15000, "Special", ["sissy_streak_7"]], ["regular_sissy", "Monthly Little Habit", "A sissygasm in each of 3 consecutive calendar months.", 2500, "Special", ["sissygasm_1"]], ["half_year_sissy", "Six Monthly Finishes", "A sissygasm in each of 6 consecutive calendar months.", 6000, "Special", ["regular_sissy"]], ["every_month_sissy", "Every Single Month", "At least one sissygasm in every calendar month of a single year, January through December.", 12000, "Special", ["half_year_sissy"]], ["dry_month", "Denied and Desperate", "A full calendar month with zero sissygasms and every day of the month logged.", 3000, "Special", []], ["dry_spell", "Thirty Days Denied", "30 consecutive logged days with no sissygasm.", 2500, "Special", ["dry_month"]], ["long_dry_spell", "Ninety Days Frustrated", "90 consecutive logged days with no sissygasm.", 10000, "Special", ["dry_spell"]], ["anal_week", "Open Every Day", "Anal penetration on each of 7 consecutive days.", 5000, "Special", ["marathon"]], ["sissygasm_1", "First Little Sissygasm", "Your first sissygasm.", 250, "Special", []], ["sissygasm_10", "Ten Desperate Finishes", "10 sissygasms in total.", 1000, "Special", ["sissygasm_1"]], ["sissygasm_50", "Fifty Little Finishes", "50 sissygasms in total.", 5000, "Special", ["sissygasm_10"]], ["sissygasm_100", "Hundred-Time Sissy", "100 sissygasms in total.", 15000, "Special", ["sissygasm_50"]], ["perfect_week", "Obedient Logger", "7 consecutive days logged, none missed.", 250, "Devotion", []], ["perfect_month", "Perfect Obedience", "30 consecutive days logged, none missed.", 1500, "Devotion", ["perfect_week"]], ["perfect_quarter", "Under Constant Watch", "90 consecutive days logged, none missed.", 5000, "Devotion", ["perfect_month"]], ["perfect_year", "Perfect Submission", "365 consecutive days logged, none missed.", 25000, "Devotion", ["perfect_quarter"]], ["first_locked_day", "First Locked Day", "Locked the full 24 hours for the first time.", 250, "Chastity", []], ["streak_7", "Good Girl Week", "Hold a 7-day Good Girl Streak.", 500, "Chastity", ["first_locked_day"]], ["streak_30", "Good Girl Month", "Hold a 30-day Good Girl Streak.", 2500, "Chastity", ["streak_7"]], ["streak_90", "Good Girl Season", "Hold a 90-day Good Girl Streak.", 7500, "Chastity", ["streak_30"]], ["streak_180", "Good Girl Half-Year", "Hold a 180-day Good Girl Streak.", 15000, "Chastity", ["streak_90"]], ["streak_365", "Good Girl Year", "Hold a 365-day Good Girl Streak.", 40000, "Chastity", ["streak_180"]], ["locked_solid_30", "Sealed for a Month", "30 consecutive full-24-hour locked days.", 3000, "Chastity", ["streak_30"]], ["locked_solid_100", "Hundred Days Sealed", "100 consecutive full-24-hour locked days.", 10000, "Chastity", ["locked_solid_30"]], ["first_padded_day", "First Padded Day", "Diapered for 12 or more hours in one day, for the first time.", 250, "Diaper", []], ["padded_week", "Helpless Baby", "7 consecutive days diapered over 12 hours.", 500, "Diaper", ["first_padded_day"]], ["padded_month", "Month in Diapers", "30 consecutive days diapered over 12 hours.", 3000, "Diaper", ["padded_week"]], ["padded_100", "Hundred Days Padded", "100 days diapered over 12 hours, in total.", 5000, "Diaper", ["padded_month"]], ["padded_round_clock", "Day and Night Diapered", "Diaper worn for 24 hours in one day.", 1500, "Diaper", ["first_padded_day"]], ["first_plug", "First Plug", "Butt plug worn for the first time (Daily Log Extras).", 250, "Special", []], ["plugged_all_day", "Plugged All Day", "Butt plug worn for 8 or more hours in one day.", 2500, "Special", ["first_plug"]], ["first_outfit", "First Outfit", "Maid outfit worn for the first time (Daily Log Extras).", 250, "Devotion", []], ["maid_on_duty", "Maid on Duty", "Maid outfit worn for 4 or more hours in one day.", 1500, "Devotion", ["first_outfit"]], ["wet_diaper", "Wet Her Diaper", "Wet diaper logged in the Daily Log Extras.", 1500, "Diaper", ["first_padded_day"]], ["slept_diapered", "Slept Diapered", "Slept diapered, logged in the Daily Log Extras.", 1500, "Diaper", ["first_padded_day"]], ["came_in_pampers", "Came in Her Pampers", "A sissygasm on a day a diaper was worn.", 2500, "Diaper", ["first_padded_day", "sissygasm_1"]], ["came_in_diaper", "Came in Her Diaper", "A sissygasm on a day diapered over 12 hours.", 3000, "Diaper", ["came_in_pampers", "padded_week"]], ["came_while_locked", "Came While Locked", "A sissygasm on a full-24-hour locked day.", 3000, "Chastity", ["streak_7", "sissygasm_1"]], ["no_unlocks_month", "No Unlocks at All", "A full calendar month logged every day with zero unlocked periods.", 4000, "Conduct", []], ["locked_valentines", "Lonely on Valentine's", "Locked the full 24 hours on February 14.", 2000, "Chastity", ["first_locked_day"]], ["locked_christmas", "Locked Up for Christmas", "Locked the full 24 hours on December 25.", 2000, "Chastity", ["first_locked_day"]], ["locked_new_year", "Still Sealed Shut", "Locked the full 24 hours on January 1.", 2000, "Chastity", ["first_locked_day"]], ["leap_day_sissy", "Leap Day Sissygasm", "A sissygasm on February 29.", 3000, "Special", ["sissygasm_1"]], ["first_day_obedience", "Obedient From Day One", "An entry logged on January 1, 2027, the very first day.", 1000, "Devotion", ["perfect_week"]], ["sealed_and_plugged", "Sealed and Plugged", "Locked the full 24 hours with a butt plug worn 4 or more hours the same day.", 3500, "Special", ["plugged_all_day", "first_locked_day"]], ["first_toy", "First Toy", "A dildo size logged for the first time (largest dildo length or girth in the Daily Log Extras).", 250, "Toys", []], ["dildo_length_5", "Five Inches Deep", "Took a dildo 5 or more inches deep (largest dildo length in the Daily Log Extras).", 500, "Toys", ["first_toy"]], ["dildo_length_6", "Six Inches Deep", "Took a dildo 6 or more inches deep (largest dildo length in the Daily Log Extras).", 1000, "Toys", ["dildo_length_5"]], ["dildo_length_7", "Seven Inches Deep", "Took a dildo 7 or more inches deep (largest dildo length in the Daily Log Extras).", 2000, "Toys", ["dildo_length_6"]], ["dildo_length_8", "Eight Inches Deep", "Took a dildo 8 or more inches deep (largest dildo length in the Daily Log Extras).", 3500, "Toys", ["dildo_length_7"]], ["dildo_length_9", "Nine Inches Deep", "Took a dildo 9 or more inches deep (largest dildo length in the Daily Log Extras).", 5500, "Toys", ["dildo_length_8"]], ["dildo_length_10", "Ten Inches Deep", "Took a dildo 10 or more inches deep (largest dildo length in the Daily Log Extras).", 8000, "Toys", ["dildo_length_9"]], ["dildo_length_12", "A Full Foot Deep", "Took a dildo 12 or more inches deep — a full foot (largest dildo length in the Daily Log Extras).", 15000, "Toys", ["dildo_length_10"]], ["dildo_girth_4", "Four Inches Around", "Took a dildo 4 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 500, "Toys", ["first_toy"]], ["dildo_girth_5", "Five Inches Around", "Took a dildo 5 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 1500, "Toys", ["dildo_girth_4"]], ["dildo_girth_6", "Six Inches Around", "Took a dildo 6 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 3500, "Toys", ["dildo_girth_5"]], ["dildo_girth_7", "Stretched Wide Open", "Took a dildo 7 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 7500, "Toys", ["dildo_girth_6"]], ["dildo_girth_8", "Gaping Wide", "Took a dildo 8 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 15000, "Toys", ["dildo_girth_7"]], ["big_and_thick", "Big and Thick", "Took a dildo 8 or more inches deep and 6 or more inches around in girth, logged the same day.", 10000, "Toys", ["dildo_length_8", "dildo_girth_6"]]];
 function originals(){
- const got={},run={},months={},es=data.entries.filter(e=>e.date<=today()).sort((a,b)=>a.date.localeCompare(b.date));
+ const got={},run={},months={},es=data.entries.filter(e=>e.date<today()).sort((a,b)=>a.date.localeCompare(b.date));
  let tot={},prev='',mm=0,oMonths=[];
  const add=(k,v)=>tot[k]=(tot[k]||0)+v,seq=(k,c)=>run[k]=c?(run[k]||0)+1:0;
  for(const e of es){
@@ -158,7 +177,7 @@ Ruined again. It suits you.
 You leaked and called it a treat. Bless your heart.
 Couldn't even hold on, could you, needy thing?
 Sit pretty and remember what you are: a locked little sissy.
-Big boys get orgasms. Pretty girls get calendar stickers.
+Big boys get sissygasms. Pretty girls get calendar stickers.
 Smile for your chart, dolly. It knows everything.
 You had one job: don't touch. And look at you.
 Frozen out already? Self-control was never your strong suit.
@@ -169,7 +188,7 @@ Around a billion men will cum today. You're not one of them.
 Somewhere, hundreds of millions of men are finishing. You're finishing a log entry.
 About 800,000 men came in the last minute. You watched a padlock.
 Men in every time zone are getting off today. Your time zone is Locked.
-Roughly 1.2 billion male orgasms today, and not one could be spared for you.
+Roughly 1.2 billion male sissygasms today, and not one could be spared for you.
 A billion men got theirs. You got a pink square.
 New Year's fireworks for them. A tiny cage for you.
 Your clit has spent so long locked up that it's forgotten its job. Good.
@@ -194,7 +213,7 @@ In the time it took to read this, thousands of men finished. You blushed.
 Since breakfast, hundreds of millions of men have cum. You've had toast and a cage.
 Over 8 billion people on Earth, and you're the one asking permission.
 Guys are cumming out of pure boredom today. You can't even manage it on purpose.
-A billion orgasms today. Yours got lost in the mail.
+A billion sissygasms today. Yours got lost in the mail.
 Somewhere a man just came twice. One of those could've been yours. It wasn't.
 Your cage fits better than your pride ever did.
 Morning wood? More like morning disappointment.
@@ -217,14 +236,14 @@ Humping a pillow counts as an attempt. Failing counts as your specialty.
 Right to the edge, then nothing. The story of your sex life.
 Your hips worked so hard for that nothing.
 Stop. Hands off. Now whimper.
-Call it an orgasm if it makes you feel better.
+Call it an sissygasm if it makes you feel better.
 All that waiting for a drip. Embarrassing.
 Came like a sissy: quietly, weakly and in your panties.
 Your big finish was neither big nor much of a finish.
 Clean up your little accident, dolly.
 Ruined it. Some things are just meant for better people.
 Flutter those lashes. It's the only thing of yours allowed to go up.
-You're too pretty to be trusted with your own orgasms.
+You're too pretty to be trusted with your own sissygasms.
 Frills, a lock and no say. Living the dream.
 Stand up straight, sissy. Something on you should.
 Good girls ask. Bad girls freeze. Which were you?
@@ -279,7 +298,7 @@ let map,tab='Calendar',cur=date(today()),sel;
 const index=()=>map=new Map(data.entries.map(e=>[e.date,e]));
 const save=()=>{index();try{localStorage.setItem(KEY,JSON.stringify(data))}catch{alert('Saving is blocked. Download a backup.')}render()};
 const hours=e=>!e?0:e.status==='locked_all'?num(e.hoursLocked??24):e.status==='locked_part'?num(e.hoursLocked):0;
-const locked=e=>e.status==='locked_all'&&hours(e)>=24;
+const locked=e=>e.status==='locked_all'&&hours(e)>=24&&e.date<today();
 const iced=d=>data.entries.some(e=>num(e.unlockedOrgasms)&&e.date<=d&&d<=shift(e.date,7));
 const missed=d=>!!data.strictFrom&&d>=data.strictFrom&&d<shift(today(),-1)&&!map.get(d);
 const canEdit=d=>d<=today()&&(!data.entries.length||d===today()||(d===shift(today(),-1)&&!map.get(d)));
@@ -291,34 +310,35 @@ function score(){
   const e=map.get(d),h=!!e?.healthDay;
   if(!e){if(d!==today())run=0;if(missed(d))points+=days[d]=-25;continue}
   const o=num(e.sissygasms),bad=num(e.unlockedOrgasms),full=locked(e);if(bad)frozen=shift(d,7);
-  if(!h){run=full?run+1:0;best=Math.max(best,run)}
+  if(!h&&d<today()){run=full?run+1:0;best=Math.max(best,run)}
   const p=h?5:5+(full?25:Math.floor(hours(e)/2))+(o?0:10)-25*o+(full&&run%7===0?100:0);
-  points+=days[d]=(d<=frozen?0:Math.max(0,p))-5000*bad;
+  points+=days[d]=(d<=frozen||d===today()?0:Math.max(0,p))-5000*bad;
  }
  for(const [k,,,p] of ACH)if(got[k])points+=p;
  for(const g of data.grants||[])points+=g.points;
  return{points,got,run,best,days};
 }
-const cls=d=>{const e=map.get(d);return d>today()?'':iced(d)?'cold':num(e?.sissygasms)?'hit':e?.healthDay?'health':missed(d)?'missed':!e?'':locked(e)?'full':hours(e)?'part':'free'};
+const cls=d=>{const e=map.get(d);return d>today()?'':iced(d)?'cold':num(e?.sissygasms)?'hit':e?.healthDay?'health':d===today()&&e?.status==='locked_all'?'pending':missed(d)?'missed':!e?'':locked(e)?'full':hours(e)?'part':'free'};
 const avatar=()=>`<span class="avatar"><img src="${safe(String(data.photo||'').startsWith('data:image/')?data.photo:'icon-180.png')}" alt=""></span>`;
 const head=(small,title)=>`<div class="head"><div><small>${small}</small><span id="name">${title}</span></div>${avatar()}</div>`;
 const rankName=p=>p<0?'Frozen Little Failure':RANKS.filter(r=>p>=r[0]).pop()[1];
 function calendar(){
  const y=cur.getFullYear(),m=cur.getMonth(),p=score().points,h=new Date().getHours();let g=[...'MTWTFSS'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7);
  for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=iso(new Date(y,m,n)),c=cls(d);
-  g+=`<button class="day ${c} ${d===today()?'now':''}" data-d="${d}" style="--f:${hours(map.get(d))/.24}%" ${d>today()&&c!=='cold'?'disabled':''} aria-label="${d} ${c}"><span>${n}</span>${c==='cold'?'<canvas class="ice" width="140" height="140"></canvas>'+FLAKE:c==='hit'?'<s></s><s></s><s></s><s></s><u></u>':c==='health'?PLUS:''}</button>`}
+  g+=`<button class="day ${c} ${d===today()?'now':''}" data-d="${d}" style="--f:${hours(map.get(d))/.24}%" ${d>today()&&c!=='cold'?'disabled':''} aria-label="${d} ${c}"><span>${n}</span>${c==='cold'?'<canvas class="ice" width="140" height="140"></canvas>'+FLAKE:c==='hit'?'<s></s><s></s><s></s><s></s><u></u>':c==='health'?PLUS:''}${map.get(d)?.hygiene?'<i class="dot"></i>':''}</button>`}
  return head(h<12?'Good morning':h<18?'Good afternoon':'Good evening',safe(data.name||'Princess'))+
  `<div class="card hero"><div class="ring" id="ring"><div><b id="days"></b><span>days</span></div></div><div><p style="font-size:13px;opacity:.85">Locked for</p><p id="timer" style="font-size:24px;font-weight:600"></p><p id="goal" style="font-size:13px"></p><span class="pill">${p.toLocaleString()} pts</span><span class="pill">${rankName(p)}</span></div></div>`+
  (data.message?`<div class="card"><small class="dim">From your keyholder</small><h3>“${safe(data.message)}”</h3></div>`:'')+
- `<div class="card"><div class="row"><h2>${cur.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2><span class="row"><button class="icon" data-a="prev" aria-label="Previous">‹</button><button class="icon" data-a="next" aria-label="Next">›</button></span></div><div class="grid">${g}</div><div class="legend">${[["full","Locked"],["part","Part day"],["free","Unlocked"],["hit","Sissygasm"],["health","Health"],["cold","Frozen"],["missed","Missed"]].map(([k,l])=>`<span><i class="k ${k}"></i>${l}</span>`).join("")}</div></div>`;
+ `<div class="card"><div class="row"><h2>${cur.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2><span class="row"><button class="icon" data-a="prev" aria-label="Previous">‹</button><button class="icon" data-a="next" aria-label="Next">›</button></span></div><div class="grid">${g}</div><div class="legend">${[["full","Locked"],["part","Part day"],["free","Unlocked"],["hit","Sissygasm"],["health","Health"],["cold","Frozen"],["missed","Missed"],["pending","Counts at midnight"],["dot","Hygiene"]].map(([k,l])=>`<span><i class="k ${k}"></i>${l}</span>`).join("")}</div></div>`;
 }
 function stats(){
  const y=new Date().getFullYear(),s=score(),M=[...'JFMAMJJASOND'];let dots='';
- const mon=M.map((_,i)=>Math.round(data.entries.filter(e=>e.date.startsWith(`${y}-${String(i+1).padStart(2,'0')}`)).reduce((a,e)=>a+hours(e),0))),max=Math.max(1,...mon);
+ const mon=M.map((_,i)=>Math.round(data.entries.filter(e=>e.date<today()&&e.date.startsWith(`${y}-${String(i+1).padStart(2,'0')}`)).reduce((a,e)=>a+hours(e),0))),max=Math.max(1,...mon);
  for(let i=0;i<12;i++){dots+=`<span>${M[i]}</span>`;for(let n=1;n<=31;n++){const d=new Date(y,i,n),h=hours(map.get(iso(d)));dots+=d.getMonth()===i?`<i style="${h?`background:rgba(232,52,139,${.2+h/30})`:''}"></i>`:'<b></b>'}}
- const all=data.entries.length*24,share=all?Math.round(data.entries.reduce((a,e)=>a+hours(e),0)/all*100):0;
+ const done=data.entries.filter(e=>e.date<today()),all=done.length*24,share=all?Math.round(done.reduce((a,e)=>a+hours(e),0)/all*100):0;
  return head('Your progress','Stats')+`<div class="card hero"><div class="ring" style="--p:${share}"><div><b>${share}</b><span>% locked</span></div></div><div><h3>Beautifully behaved</h3><p>${mon.reduce((a,b)=>a+b,0).toLocaleString()} hours sealed in ${y}</p></div></div>
  <div class="tiles"><div class="card"><b>${s.run}</b><small>streak</small></div><div class="card"><b>${s.best}</b><small>best</small></div><div class="card"><b>${data.entries.length}</b><small>logged</small></div></div>
+ <div class="card vs"><div><b>${data.entries.reduce((a,e)=>a+num(e.sissygasms)+num(e.unlockedOrgasms),0)}</b>Your sissygasms</div><div><b>${Math.round(data.entries.length*13/30.4)}</b>Average man’s org\u0061sms</div><p class="dim" style="grid-column:1/-1;margin:8px 0 0">Over your ${data.entries.length} logged days, using a benchmark of 13 a month.</p></div>
  <div class="card"><h3>Your year</h3><div class="year">${dots}</div></div><div class="card"><div class="row"><h3>Hours locked</h3><span class="dim" id="tip">Tap a month</span></div><div class="bars">${mon.map((v,i)=>`<button data-m="${i}: ${v}" aria-label="Month ${i+1}: ${v} hours"><i style="height:${4+v/max*82}%"></i>${M[i]}</button>`).join('')}</div></div>`;
 }
 function awards(){
@@ -333,7 +353,7 @@ function settings(){
  const k=!data.pin?`<p>Your keyholder chooses a PIN.</p><input id="newpin" type="password" inputmode="numeric" placeholder="4+ digits"> <button class="go" data-a="setpin">Turn on</button>`
  :!keyOpen?`<input id="trypin" type="password" inputmode="numeric" placeholder="Keyholder PIN"> <button data-a="open">Unlock controls</button>`
  :`<label>Locked until<input type="date" id="goalDate" value="${safe(data.goalDate||'')}"></label><label>Message<textarea id="message" maxlength="200">${safe(data.message||'')}</textarea></label><label>Reward or penalty points<input type="number" id="grant" placeholder="e.g. 200 or -200"></label><label><input type="checkbox" id="gate" ${data.gate?'checked':''}> Require my PIN to log an unlock (never for health)</label><div class="row"><button class="go" data-a="keysave">Save</button><button data-a="keyoff">Turn off keyholder mode</button></div>`;
- return head('Make it yours','Settings')+`<div class="card"><h3>Keyholder</h3>${k}</div><div class="card"><label>Your name<input id="myname" maxlength="30" value="${safe(data.name||'')}"></label><label><input type="checkbox" id="pops" ${data.noPop?'':'checked'}> Teasing pop-ups</label></div>
+ return head('Make it yours','Settings')+`<div class="card"><h3>Keyholder</h3>${k}</div><div class="card"><label>Your name<input id="myname" maxlength="30" value="${safe(data.name||'')}"></label><label><input type="checkbox" id="dark" ${data.dark?'checked':''}> Dark mode</label><label><input type="checkbox" id="pops" ${data.noPop?'':'checked'}> Teasing pop-ups</label></div>
  <div class="card row"><button data-a="backup">Download backup</button><button data-a="restore">Restore a backup</button><input type="file" id="file" accept=".json" hidden></div>`;
 }
 const ICON={Calendar:'M4 7h16v13H4zM4 11h16M8 4v4M16 4v4',Stats:'M5 20v-7M12 20V4M19 20v-11',Awards:'M12 3a6 6 0 100 12 6 6 0 000-12zM9 14l-2 7 5-3 5 3-2-7',Settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4'};
@@ -341,12 +361,12 @@ function render(){
  $('view').innerHTML={Calendar:calendar,Stats:stats,Awards:awards,Settings:settings}[tab]();
  const b=t=>`<button data-t="${t}" aria-pressed="${t===tab}"><svg viewBox="0 0 24 24"><path d="${ICON[t]}"/></svg>${t}</button>`;
  $('nav').innerHTML=b('Calendar')+b('Stats')+`<button class="fab" data-d="${today()}" aria-label="Log today"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`+b('Awards')+b('Settings');
- tick();
+ tick();document.documentElement.toggleAttribute('data-dark',!!data.dark);fitName();
 }
 // Time since the last logged unlock ended (or since the first logged day).
 function tick(){
  const el=$('timer');if(!el)return;
- const last=data.entries.filter(e=>e.date<=today()&&!locked(e)).sort((a,b)=>a.date.localeCompare(b.date)).pop(),first=data.entries.map(e=>e.date).sort()[0];
+ const last=data.entries.filter(e=>e.date<=today()&&e.status!=='locked_all').sort((a,b)=>a.date.localeCompare(b.date)).pop(),first=data.entries.map(e=>e.date).sort()[0];
  let from=first&&new Date(first+'T00:00');
  if(last){from=new Date(`${last.date}T${last.unlockEnd||'23:59'}`);if(last.unlockEnd==='00:00')from.setDate(from.getDate()+1)}
  const s=from?Math.max(0,(Date.now()-from)/1000):0;const d=Math.floor(s/86400),goal=[1,3,7,14,30,60,90,180,365,730].find(n=>n>d)||d+365;
@@ -354,24 +374,22 @@ function tick(){
  $('goal').textContent=data.goalDate?`Keyholder: locked until ${data.goalDate}`:`Next milestone: ${goal} day${goal>1?'s':''}`;
 }
 const F=$('form').elements;
-const sync=()=>{const part=F.mode.value==='part';$('times').hidden=!part;F.unlockStart.required=F.unlockEnd.required=part;$('pinrow').hidden=!(part&&data.gate&&data.pin&&!F.healthDay.checked)};
+const sync=()=>{const part=F.mode.value==='part';$('times').hidden=!part;F.unlockStart.required=F.unlockEnd.required=part;$('hyg').hidden=!F.hygiene.checked;F.hygStart.required=F.hygEnd.required=F.hygiene.checked;$('pinrow').hidden=!(part&&data.gate&&data.pin&&!F.healthDay.checked)};
 function openDay(d){
  sel=d;const e=map.get(d)||{},ok=canEdit(d);$('form').reset();$('dtitle').textContent=date(d).toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
- F.mode.value=e.status&&!locked(e)?'part':'all';for(const n of ['unlockStart','unlockEnd','notes'])F[n].value=e[n]||'';for(const n of ['sissygasms','unlockedOrgasms'])F[n].value=num(e[n]);F.healthDay.checked=!!e.healthDay;
+ F.mode.value=e.status&&e.status!=='locked_all'?'part':'all';for(const n of ['unlockStart','unlockEnd','notes'])F[n].value=e[n]||'';for(const n of ['sissygasms','unlockedOrgasms'])F[n].value=num(e[n]);F.healthDay.checked=!!e.healthDay;F.hygiene.checked=!!e.hygiene;F.hygStart.value=e.hygStart||'';F.hygEnd.value=e.hygEnd||'';showTimes();
  for(const f of F)if(f.id!=='close')f.disabled=!ok;$('err').textContent=ok?'':'This day is locked.';sync();$('day').showModal();
 }
 $('form').onchange=sync;$('close').onclick=()=>$('day').close();
 $('form').onsubmit=async ev=>{
  ev.preventDefault();if(!canEdit(sel))return;
- let h=24,status='locked_all';
- if(F.mode.value==='part'){
-  const m=t=>+t.slice(0,2)*60+ +t.slice(3);let end=m(F.unlockEnd.value);if(end===0||end===1439)end=1440;const len=end-m(F.unlockStart.value);
-  if(len<=0)return $('err').textContent='The end time must be later than the start.';
-  if(data.gate&&data.pin&&!F.healthDay.checked&&await hash(F.pin.value)!==data.pin)return $('err').textContent='Your keyholder’s PIN is needed. Health unlocks never need it.';
-  h=Math.round((1440-len)/.6)/100;status=h?'locked_part':'unlocked';
- }
+ const m=t=>+t.slice(0,2)*60+ +t.slice(3),len=(x,y)=>{if(!x||!y)return 0;let z=m(y);if(z===0||z===1439)z=1440;return z-m(x)};
+ const part=F.mode.value==='part',u=part?len(F.unlockStart.value,F.unlockEnd.value):0,g=F.hygiene.checked?len(F.hygStart.value,F.hygEnd.value):0;
+ if(part&&u<=0||F.hygiene.checked&&g<=0)return $('err').textContent='Pick both times, with the end after the start.';
+ if(part&&data.gate&&data.pin&&!F.healthDay.checked&&await hash(F.pin.value)!==data.pin)return $('err').textContent='Your keyholder’s PIN is needed. Health unlocks never need it.';
+ const out=Math.min(1440,u+(g>=30?g:0)),h=Math.round((1440-out)/.6)/100,status=!out?'locked_all':h?'locked_part':'unlocked';
  data.strictFrom??=data.entries.length?today():sel;
- const e={...map.get(sel),date:sel,status,hoursLocked:h,healthDay:F.healthDay.checked,notes:F.notes.value,sissygasms:num(F.sissygasms.value),unlockedOrgasms:num(F.unlockedOrgasms.value),unlockStart:status==='locked_all'?'':F.unlockStart.value,unlockEnd:status==='locked_all'?'':F.unlockEnd.value};
+ const e={...map.get(sel),date:sel,status,hoursLocked:h,healthDay:F.healthDay.checked,notes:F.notes.value,sissygasms:num(F.sissygasms.value),unlockedOrgasms:num(F.unlockedOrgasms.value),unlockStart:part?F.unlockStart.value:g>=30?F.hygStart.value:'',unlockEnd:part?F.unlockEnd.value:g>=30?F.hygEnd.value:'',hygiene:F.hygiene.checked,hygStart:F.hygiene.checked?F.hygStart.value:'',hygEnd:F.hygiene.checked?F.hygEnd.value:''};
  data.entries=data.entries.filter(x=>x.date!==sel).concat(e);$('day').close();save();
 };
 const move=n=>{cur=new Date(cur.getFullYear(),cur.getMonth()+n,1,12);render()};
@@ -387,7 +405,7 @@ const act={prev:()=>move(-1),next:()=>move(1),
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.s){const i=b.parentElement.querySelector('input');i.value=Math.max(0,num(i.value)+ +b.dataset.s);return}const{t,d,a,m}=b.dataset;
  if(t){tab=t;keyOpen=false;render()}else if(d)openDay(d);else if(a)act[a]();else if(m){const[i,v]=m.split(': ');$('tip').textContent=`${new Date(2000,i).toLocaleString(undefined,{month:'long'})}: ${v} hours`}});
 document.addEventListener('change',async ev=>{const t=ev.target;
- if(t.id==='myname'){data.name=t.value.trim();save()}if(t.id==='pops'){data.noPop=!t.checked;save()}
+ if(t.id==='myname'){data.name=t.value.trim();save()}if(t.id==='dark'){data.dark=t.checked;save()}if(t.id==='pops'){data.noPop=!t.checked;save()}
  if(t.id==='file')try{const j=JSON.parse(await t.files[0].text()),d=j.data||j;if(!d.entries.every(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)))throw 0;if(confirm(`Replace test data with ${d.entries.length} days?`)){data={...d,pin:data.pin,gate:data.gate};save()}}catch{alert('That is not a tracker backup.')}});
 let x0;document.addEventListener('touchstart',ev=>x0=ev.target.closest('.grid')?ev.touches[0].clientX:null);
 document.addEventListener('touchend',ev=>{if(x0==null)return;const dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)move(dx<0?1:-1)});
@@ -396,4 +414,58 @@ let last=0;const frost=t=>{if(t-last>40){last=t;for(const c of document.querySel
 index();render();requestAnimationFrame(frost);
 if(!data.noPop){const v=document.createElement('div');v.className='veil';const p=v.appendChild(document.createElement('p'));p.textContent=LINES[Math.floor(Math.random()*LINES.length)];if(!/\b(edg|ruin|attempt)/i.test(p.textContent)){document.body.append(v);setTimeout(()=>v.remove(),6500)}}
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Framing: keep the picture (at most 1400 px), then crop it by zoom and drag.
+let source=null,view={z:1,x:0,y:0};
+function frame(){
+ if(!source)return;const s=800/Math.min(source.width,source.height)*view.z,w=source.width*s,h=source.height*s;
+ const lx=(w+800)/2-120,ly=(h+800)/2-120;view.x=Math.max(-lx,Math.min(lx,view.x));view.y=Math.max(-ly,Math.min(ly,view.y));
+ const x=$('crop').getContext('2d');x.fillStyle='#ffcae9';x.fillRect(0,0,800,800);x.drawImage(source,(800-w)/2+view.x,(800-h)/2+view.y,w,h);
+}
+// Zoom about the middle of the circle, so the framed spot stays put.
+function zoomTo(z){const n=Math.max(.4,Math.min(8,z)),k=n/view.z;view={z:n,x:view.x*k,y:view.y*k};$('zoom').value=n;frame()}
+async function loadSource(){
+ source=null;const src=data.photoSrc||data.photo;
+ if(String(src).startsWith('data:image/')){source=new Image();source.src=src;await source.decode();view={z:1,x:0,y:0,...data.crop};$('zoom').value=view.z}
+ $('crop').hidden=$('zoomrow').hidden=$('nudge').hidden=!source;frame();
+}
+const keep=()=>{if(source){data.photo=$('crop').toDataURL('image/jpeg',.9);data.crop={...view}}save('',true)};
+$('photo').onchange=async ev=>{
+ const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ try{const img=await createImageBitmap(f),k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);data.photoSrc=c.toDataURL('image/jpeg',.88);delete data.crop;data.photoPrompt=today().slice(0,7);
+  await loadSource();keep();if(!$('profile').open)$('profile').showModal();
+ }catch{$('msg').textContent='That picture could not be opened. Try a JPG or PNG.'}
+};
+$('zoom').oninput=()=>zoomTo(+$('zoom').value);$('zoom').onchange=keep;
+const fingers=new Map();
+const spread=()=>{const[p,q]=[...fingers.values()];return Math.hypot(p[0]-q[0],p[1]-q[1])};
+$('crop').onpointerdown=ev=>{fingers.set(ev.pointerId,[ev.clientX,ev.clientY]);$('crop').setPointerCapture(ev.pointerId)};
+$('crop').onpointermove=ev=>{
+ const old=fingers.get(ev.pointerId);if(!old)return;const before=fingers.size>1?spread():0,k=800/$('crop').clientWidth/fingers.size;
+ fingers.set(ev.pointerId,[ev.clientX,ev.clientY]);view.x+=(ev.clientX-old[0])*k*1.3;view.y+=(ev.clientY-old[1])*k*1.3;
+ if(before)zoomTo(view.z*spread()/before);else frame();
+};
+$('crop').onpointerup=$('crop').onpointercancel=ev=>{fingers.delete(ev.pointerId);keep()};
+$('crop').onwheel=ev=>{ev.preventDefault();zoomTo(view.z*(ev.deltaY<0?1.08:1/1.08));keep()};
+$('nudge').onclick=ev=>{const b=ev.target.closest('button');if(!b||!source)return;
+ if(b.dataset.z)zoomTo(view.z*+b.dataset.z);else if(b.dataset.m){const[x,y]=b.dataset.m.split(',');view.x+=+x;view.y+=+y;frame()}else{view={z:1,x:0,y:0};zoomTo(1)}
+ keep()};
+// ---- Time pickers, profile and photo, name fit, dark mode ----
+const pad=n=>String(n).padStart(2,'0');
+const pickers=[...document.querySelectorAll('.tp')].map(box=>{
+ const input=box.querySelector('input'),[h,m]=box.querySelectorAll('select');
+ h.add(new Option('Hour',''));for(let i=0;i<24;i++)h.add(new Option(`${i%12||12} ${i<12?'AM':'PM'}`,pad(i)));
+ m.add(new Option('Min',''));for(let i=0;i<60;i++)m.add(new Option(':'+pad(i),pad(i)));
+ h.onchange=m.onchange=()=>{if(h.value&&!m.value)m.value='00';input.value=h.value?`${h.value}:${m.value}`:''};
+ return()=>{[h.value,m.value]=input.value?input.value.split(':'):['','']};
+});
+const showTimes=()=>pickers.forEach(f=>f());
+function fitName(){const n=$('name');if(!n)return;let s=34;n.style.fontSize=s+'px';while(n.scrollWidth>n.clientWidth&&s>10)n.style.fontSize=--s+'px'}
+function openProfile(){$('pname').value=data.name||'';$('profile').showModal();loadSource()}
+$('photoadd').onclick=()=>$('photo').click();
+$('photodel').onclick=()=>{delete data.photo;delete data.photoSrc;delete data.crop;source=null;$('crop').hidden=$('zoomrow').hidden=$('nudge').hidden=true;save()};
+$('done').onclick=()=>{data.name=$('pname').value.trim();$('profile').close();save()};
+document.addEventListener('click',ev=>{if(ev.target.closest('.avatar'))openProfile()});
+document.fonts?.ready.then(fitName);addEventListener('resize',fitName);
+render();
 </script></body></html>
