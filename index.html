@@ -71,6 +71,16 @@ button:not(.go,.fab,.day,nav button,.bars button),input,textarea,.tp select,.ste
 .day.mini.health{color:#c00d2a!important;box-shadow:inset 0 0 0 2px #e0102f}
 [data-dark] .day.mini:disabled{background:rgba(255,255,255,.08);color:#c9a2bd}
 [data-view]{font-size:12px;padding:5px 14px}.seg2:has([data-view]){display:flex;justify-content:center;gap:4px;margin-bottom:8px}
+/* Stats page */
+.center{text-align:center}.hero.center{display:block}
+.orb{position:relative;width:208px;height:208px;margin:6px auto 14px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.22);border:6px solid rgba(255,255,255,.65);display:grid;place-content:center;box-shadow:0 0 40px rgba(255,255,255,.55),inset 0 0 30px rgba(255,255,255,.5)}
+.orb::before{content:"";position:absolute;left:-50%;top:7%;width:200%;height:200%;border-radius:43%;background:linear-gradient(#ffffff70,#ffffff20);transform:rotate(18deg)}
+.orb b{position:relative;font-size:66px;line-height:1}.orb small{position:relative;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.sealed{font-size:30px;font-weight:600}.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8dffc4;box-shadow:0 0 10px #8dffc4;margin-right:6px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.quad .card{margin:0;text-align:center}.quad b{display:block;font-size:40px;line-height:1.1;color:#c0136b}.quad small{color:var(--dim)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin-top:12px}.duel b{display:block;font-size:52px;line-height:1.1;color:#e8348b}.duel div:last-child b{color:#7d69e8}.vsm{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:italic 500 18px "Playfair Display",serif}
+.line{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(190,50,130,.14)}.line b{color:#c0136b}.tag{display:block;text-align:center;font:italic 500 16px "Playfair Display",serif;color:#c0136b;margin-top:10px}
+[data-dark] .quad b,[data-dark] .line b,[data-dark] .tag{color:#ff8cc6}
 
 /* New day designs */
 .day.full,.k.full{background:radial-gradient(circle at 30% 25%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#ffd1e8,#ff8cc6 45%,#f7a8ff 75%,#ffc2d9)!important;color:#5a1038!important}
@@ -492,12 +502,16 @@ function live(){
  return{share:all?Math.round((sum(done)+gone-off)/all*100):0,sealed:Math.floor(sum(done.filter(x=>x.date.startsWith(y)))+gone-off)};
 }
 function stats(){
- const L=live(),done=finished(),s=score(),y=new Date().getFullYear();
- return head('Your progress','Stats')+`<div class="card hero"><div class="ring" id="lring" style="--p:${L.share}"><div><b id="pct">${L.share}</b><span>% locked</span></div></div><div><h3>Live</h3><p><span id="sealed">${L.sealed.toLocaleString()}</span> hours sealed in ${y}</p></div></div>
- <div class="tiles"><div class="card"><b>${s.run}</b><small>streak</small></div><div class="card"><b>${s.best}</b><small>best</small></div><div class="card"><b>${done.length}</b><small>logged</small></div></div>
- <div class="card vs"><div><b>${done.reduce((a,e)=>a+total(e),0)}</b>Your total</div><div><b>${Math.round(done.length*RATE/30.4)}</b>Average man’s org\u0061sms</div><p class="dim" style="grid-column:1/-1;margin:8px 0 0">Completed days only, at ${RATE} a month.</p></div>`;
+ const L=live(),done=finished(),sc=score(),y=new Date().getFullYear();
+ const sum=f=>done.reduce((t,e)=>t+f(e),0),you=sum(total),him=Math.round(done.length*RATE/30.4);
+ const last=done.filter(total).map(e=>e.date).sort().pop(),since=last?Math.round((date(today())-date(last))/864e5):'–';
+ const line=!done.length?'Your first full day counts at midnight.':him>you?`He’s ${him-you} ahead. Adorable.`:him<you?`You’re ${you-him} ahead of him. Greedy girl.`:'Neck and neck. Behave.';
+ return head('Your progress','Stats')+`<div class="card hero center"><div class="orb"><b><span id="pct">${L.share}</span>%</b><small>locked</small></div><p class="sealed"><span id="sealed">${L.sealed.toLocaleString()}</span> hours sealed</p><p><i class="pulse"></i>Live for ${y}</p></div>
+ <div class="quad">${[[sc.run,'day lock streak'],[sc.best,'best streak'],[done.length,'days logged'],[since,'days since last']].map(([v,l])=>`<div class="card"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+ <div class="card"><h3>You vs the average man</h3><div class="duel"><div><b>${you}</b>You</div><span class="vsm">vs</span><div><b>${him}</b>Him</div></div><span class="tag">${line}</span></div>
+ <div class="card"><h3 style="margin-bottom:10px">Your total, broken down</h3>${[['Sissygasms (locked)','sissygasms'],['Org\u0061sms (locked)','lockedOrgasms'],['Org\u0061sms (unlocked)','unlockedOrgasms']].map(([l,k])=>`<div class="line"><span>${l}</span><b>${sum(e=>num(e[k]))}</b></div>`).join('')}</div>`;
 }
-setInterval(()=>{if(tab!=='Stats')return;const L=live();$('pct').textContent=L.share;$('sealed').textContent=L.sealed.toLocaleString();$('lring').style.setProperty('--p',L.share)},30000);
+setInterval(()=>{if(tab!=='Stats')return;const L=live();$('pct').textContent=L.share;$('sealed').textContent=L.sealed.toLocaleString();},30000);
 // ---- Month / year switch on the calendar, and a refresh when midnight passes ----
 let yearView=false;
 const monthView=calendar;
