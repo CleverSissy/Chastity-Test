@@ -81,6 +81,20 @@ button:not(.go,.fab,.day,nav button,.bars button),input,textarea,.tp select,.ste
 .duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin-top:12px}.duel b{display:block;font-size:52px;line-height:1.1;color:#e8348b}.duel div:last-child b{color:#7d69e8}.vsm{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:italic 500 18px "Playfair Display",serif}
 .line{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(190,50,130,.14)}.line b{color:#c0136b}.tag{display:block;text-align:center;font:italic 500 16px "Playfair Display",serif;color:#c0136b;margin-top:10px}
 [data-dark] .quad b,[data-dark] .line b,[data-dark] .tag{color:#ff8cc6}
+/* Day entry */
+dialog.entry{background:linear-gradient(180deg,#fff5fa,#f6f1ff);padding-bottom:0}
+.eyebrow{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.entry h4{margin:18px 6px 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.box{background:#fff;border-radius:24px;padding:4px 16px;box-shadow:0 10px 26px -16px rgba(190,50,130,.45)}.box.pad{padding:12px}.box .seg{margin:0}.seg :checked+span{background:var(--grad);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:4px;margin:12px 0 2px;text-align:center}.tbox{background:#fbeef6;border-radius:18px;padding:8px 4px;min-width:0}.tbox small{display:block;font-size:11px;color:var(--dim)}
+.tbox .tp{gap:0;grid-template-columns:1.4fr 1fr}.tbox .tp select,[data-dark] .tbox .tp select{border:0;background:transparent;box-shadow:none;padding:4px 0;font-size:18px}
+.entry .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;margin:0;border-top:1px solid rgba(190,50,130,.13);color:var(--ink);font-size:15px}.entry .ln:first-child{border:0}.ln p{margin:0;font-weight:600}.ln small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+.chipx{font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 6px;background:#fde0ef;color:#b0105f}.chipx.u{background:#dcf4f6;color:#0b6f75}
+input[type=checkbox].sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;flex:none;padding:0;margin:0;border:0;border-radius:99px;position:relative;background:#ecd9e5}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}input[type=checkbox].sw:checked{background:var(--grad)}.sw:checked::after{left:23px}
+.ln .step{flex:none}.ln .step input{width:38px;flex:none;box-shadow:none;background:none}.ln .step button{width:34px;height:34px}
+.foot{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:16px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:rgba(255,247,251,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:3}
+.foot b{display:block;font-size:20px;color:#c0136b}.foot small{color:var(--dim)}.foot .go{flex:1;padding:15px}.foot #err{flex-basis:100%;margin:0 0 6px;color:#c0102f;font-size:13px}.foot #err:empty{display:none}
+[data-dark] dialog.entry{background:#22101c}[data-dark] .box,[data-dark] .tbox,[data-dark] .foot{background:#351b30}[data-dark] .tbox{background:#452440}
 
 /* New day designs */
 .day.full,.k.full{background:radial-gradient(circle at 30% 25%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#ffd1e8,#ff8cc6 45%,#f7a8ff 75%,#ffc2d9)!important;color:#5a1038!important}
@@ -121,16 +135,16 @@ button:not(.go,.fab,.day,nav button,.bars button),input,textarea,.tp select,.ste
 #editor label[hidden]{display:none!important}
 </style></head><body>
 <main id="view"></main><nav id="nav"></nav>
-<dialog id="day"><form id="form"><div class="grab"></div><div class="row"><h3 id="dtitle"></h3><button type="button" class="icon" id="close" aria-label="Close">✕</button></div>
-<div class="seg" role="group" aria-label="Chastity"><label><input type="radio" name="mode" value="all"><span>Locked all day</span></label><label><input type="radio" name="mode" value="part"><span>Unlocked for a time</span></label></div>
-<div id="times"><div class="when"><b>Unlocked from</b><div class="tp"><input type="hidden" name="unlockStart"><select aria-label="Unlocked from hour"></select><select aria-label="Unlocked from minute"></select></div></div><div class="when"><b>Locked again</b><div class="tp"><input type="hidden" name="unlockEnd"><select aria-label="Locked again hour"></select><select aria-label="Locked again minute"></select></div></div></div>
-<label><input type="checkbox" name="hygiene"> Hygiene unlock</label>
-<div id="hyg"><div class="when"><b>Hygiene from</b><div class="tp"><input type="hidden" name="hygStart"><select aria-label="Hygiene from hour"></select><select aria-label="Hygiene from minute"></select></div></div><div class="when"><b>Hygiene to</b><div class="tp"><input type="hidden" name="hygEnd"><select aria-label="Hygiene to hour"></select><select aria-label="Hygiene to minute"></select></div></div><p class="dim">Under 30 minutes still counts as locked.</p></div>
-<label><input type="checkbox" name="healthDay"> Health or safety day</label>
-<label id="pinrow">Keyholder PIN to unlock<input type="password" inputmode="numeric" name="pin" autocomplete="off"></label>
-<div class="two"><label>Sissygasms (locked)<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="sissygasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label><label>Orgasms (locked)<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="lockedOrgasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label></div>
-<label>Orgasms (unlocked)<div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease">−</button><input type="number" name="unlockedOrgasms" min="0" inputmode="numeric"><button type="button" class="icon" data-s="1" aria-label="Increase">+</button></div></label>
-<label>Notes<textarea name="notes" rows="2"></textarea></label><p id="err" role="status"></p><button class="go" id="save" style="width:100%">Save day</button></form></dialog>
+<dialog id="day" class="entry"><form id="form"><div class="grab"></div>
+<div class="row"><div><small id="dow" class="eyebrow"></small><h2 id="dtitle"></h2></div><button type="button" class="icon" id="close" aria-label="Close">✕</button></div>
+<h4>Chastity</h4><div class="box pad"><div class="seg" role="group" aria-label="Chastity"><label><input type="radio" name="mode" value="all"><span>Locked all day</span></label><label><input type="radio" name="mode" value="part"><span>Unlocked for a time</span></label></div>
+<div id="times" class="pair"><div class="tbox"><small>Unlocked</small><div class="tp"><input type="hidden" name="unlockStart"><select aria-label="Unlocked hour"></select><select aria-label="Unlocked minute"></select></div></div><span>→</span><div class="tbox"><small>Locked again</small><div class="tp"><input type="hidden" name="unlockEnd"><select aria-label="Locked again hour"></select><select aria-label="Locked again minute"></select></div></div></div></div>
+<h4>Unlock reason</h4><div class="box"><label class="ln"><p>Health or safety<small>Streaks pause</small></p><input type="checkbox" class="sw" name="healthDay"></label><label class="ln"><p>Hygiene<small>Under 30 minutes stays locked</small></p><input type="checkbox" class="sw" name="hygiene"></label>
+<div id="hyg" class="pair"><div class="tbox"><small>Hygiene from</small><div class="tp"><input type="hidden" name="hygStart"><select aria-label="Hygiene from hour"></select><select aria-label="Hygiene from minute"></select></div></div><span>→</span><div class="tbox"><small>Hygiene to</small><div class="tp"><input type="hidden" name="hygEnd"><select aria-label="Hygiene to hour"></select><select aria-label="Hygiene to minute"></select></div></div></div>
+<label id="pinrow">Keyholder PIN to unlock<input type="password" inputmode="numeric" name="pin" autocomplete="off"></label></div>
+<h4>Releases</h4><div class="box"><div class="ln"><p>Sissygasms <span class="chipx ">locked</span><small>In the cage</small></p><div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease Sissygasms locked">−</button><input type="number" name="sissygasms" min="0" inputmode="numeric" aria-label="Sissygasms locked"><button type="button" class="icon" data-s="1" aria-label="Increase Sissygasms locked">+</button></div></div><div class="ln"><p>Orgasms <span class="chipx ">locked</span><small>In the cage</small></p><div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease Orgasms locked">−</button><input type="number" name="lockedOrgasms" min="0" inputmode="numeric" aria-label="Orgasms locked"><button type="button" class="icon" data-s="1" aria-label="Increase Orgasms locked">+</button></div></div><div class="ln"><p>Orgasms <span class="chipx u">unlocked</span><small>Costs 5,000 points and freezes</small></p><div class="step"><button type="button" class="icon" data-s="-1" aria-label="Decrease Orgasms unlocked">−</button><input type="number" name="unlockedOrgasms" min="0" inputmode="numeric" aria-label="Orgasms unlocked"><button type="button" class="icon" data-s="1" aria-label="Increase Orgasms unlocked">+</button></div></div></div>
+<h4>Notes</h4><textarea name="notes" rows="2" placeholder="How did today feel?"></textarea>
+<div class="foot"><p id="err" role="status"></p><div><b id="sum"></b><small id="sumlabel"></small></div><button class="go" id="save">Save day</button></div></form></dialog>
 <dialog id="profile" aria-label="Your profile"><div class="grab"></div><label>Your name<input id="pname" maxlength="30"></label><canvas id="crop" width="800" height="800" hidden></canvas>
 <label id="zoomrow" hidden>Drag to move. Pinch, scroll or slide to zoom.<input id="zoom" type="range" min="0.4" max="8" step="0.01"></label>
 <div id="nudge" hidden><button type="button" data-m="-30,0" aria-label="Move left">←</button><button type="button" data-m="0,-30" aria-label="Move up">↑</button><button type="button" data-m="0,30" aria-label="Move down">↓</button><button type="button" data-m="30,0" aria-label="Move right">→</button><button type="button" data-z="0.87" aria-label="Zoom out">−</button><button type="button" data-z="1.15" aria-label="Zoom in">+</button><button type="button">Reset</button></div>
@@ -398,13 +412,19 @@ function tick(){
  $('goal').textContent=data.goalDate?`Keyholder: locked until ${data.goalDate}`:`Next milestone: ${goal} day${goal>1?'s':''}`;
 }
 const F=$('form').elements;
+// Running total of locked time shown beside Save.
+function summary(){
+ const m=t=>+t.slice(0,2)*60+ +t.slice(3),len=(a,b)=>{if(!a||!b)return 0;let z=m(b);if(z===0||z===1439)z=1440;return Math.max(0,z-m(a))};
+ const u=F.mode.value==='part'?len(F.unlockStart.value,F.unlockEnd.value):0,g=F.hygiene.checked?len(F.hygStart.value,F.hygEnd.value):0,l=Math.max(0,1440-u-(g>=30?g:0));
+ $('sum').textContent=`${Math.floor(l/60)} h ${l%60} m`;$('sumlabel').textContent=sel===today()?'locked today':'locked that day';
+}
 const sync=()=>{const part=F.mode.value==='part';$('times').hidden=!part;F.unlockStart.required=F.unlockEnd.required=part;$('hyg').hidden=!F.hygiene.checked;F.hygStart.required=F.hygEnd.required=F.hygiene.checked;$('pinrow').hidden=!(part&&data.gate&&data.pin&&!F.healthDay.checked)};
 function openDay(d){
- sel=d;const e=map.get(d)||{},ok=canEdit(d);$('form').reset();$('dtitle').textContent=date(d).toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
+ sel=d;const e=map.get(d)||{},ok=canEdit(d);$('form').reset();$('dtitle').textContent=date(d).toLocaleDateString(undefined,{month:'long',day:'numeric'});$('dow').textContent=date(d).toLocaleDateString(undefined,{weekday:'long'});
  F.mode.value=e.status&&e.status!=='locked_all'?'part':'all';for(const n of ['unlockStart','unlockEnd','notes'])F[n].value=e[n]||'';for(const n of ['sissygasms','lockedOrgasms','unlockedOrgasms'])F[n].value=num(e[n]);F.healthDay.checked=!!e.healthDay;F.hygiene.checked=!!e.hygiene;F.hygStart.value=e.hygStart||'';F.hygEnd.value=e.hygEnd||'';showTimes();
- for(const f of F)if(f.id!=='close')f.disabled=!ok;$('err').textContent=ok?'':'This day is locked.';sync();$('day').showModal();
+ for(const f of F)if(f.id!=='close')f.disabled=!ok;$('err').textContent=ok?'':'This day is locked.';sync();$('day').showModal();$('day').scrollTop=0;summary();
 }
-$('form').onchange=sync;$('close').onclick=()=>$('day').close();
+$('form').onchange=()=>{sync();summary()};$('close').onclick=()=>$('day').close();
 $('form').onsubmit=async ev=>{
  ev.preventDefault();if(!canEdit(sel))return;
  const m=t=>+t.slice(0,2)*60+ +t.slice(3),len=(x,y)=>{if(!x||!y)return 0;let z=m(y);if(z===0||z===1439)z=1440;return z-m(x)};
