@@ -70,6 +70,7 @@ button:not(.go,.fab,.day,nav button,.bars button),input,textarea,.tp select,.ste
 .day.mini.cold:disabled{color:#fff}
 .day.mini.health{color:#c00d2a!important;box-shadow:inset 0 0 0 2px #e0102f}
 [data-dark] .day.mini:disabled{background:rgba(255,255,255,.08);color:#c9a2bd}
+[data-view]{font-size:12px;padding:5px 14px}.seg2:has([data-view]){display:flex;justify-content:center;gap:4px;margin-bottom:8px}
 
 /* New day designs */
 .day.full,.k.full{background:radial-gradient(circle at 30% 25%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#ffd1e8,#ff8cc6 45%,#f7a8ff 75%,#ffc2d9)!important;color:#5a1038!important}
@@ -124,6 +125,7 @@ button:not(.go,.fab,.day,nav button,.bars button),input,textarea,.tp select,.ste
 <label id="zoomrow" hidden>Drag to move. Pinch, scroll or slide to zoom.<input id="zoom" type="range" min="0.4" max="8" step="0.01"></label>
 <div id="nudge" hidden><button type="button" data-m="-30,0" aria-label="Move left">←</button><button type="button" data-m="0,-30" aria-label="Move up">↑</button><button type="button" data-m="0,30" aria-label="Move down">↓</button><button type="button" data-m="30,0" aria-label="Move right">→</button><button type="button" data-z="0.87" aria-label="Zoom out">−</button><button type="button" data-z="1.15" aria-label="Zoom in">+</button><button type="button">Reset</button></div>
 <input id="photo" type="file" accept="image/*" hidden><div class="row"><button type="button" id="photoadd">Choose photo</button><button type="button" id="photodel">Remove</button><button type="button" class="go" id="done">Done</button></div><p id="msg" role="status"></p></dialog>
+<dialog id="share" aria-label="Export"><div class="grab"></div><p id="sharemsg" role="status"></p><div class="row"><button type="button" class="go" id="sharego">Save or share</button><button type="button" id="shareno">Close</button></div></dialog>
 <script>const ACH=[["first_penetration", "First Penetration", "Anal penetration logged for the first time.", 250, "Special", []], ["instant", "Pathetic Preemie", "Sissygasm within the first minute of anal penetration.", 20000, "Special", ["preemie"]], ["preemie", "Already Finished", "Sissygasm within the first 2 minutes of anal penetration.", 10000, "Special", ["hair_trigger"]], ["hair_trigger", "Hair-Trigger Sissy", "Sissygasm within 5 minutes of anal penetration.", 2500, "Special", ["first_penetration"]], ["slow_burn", "Took Forever to Finish", "Sissygasm after 30 or more minutes of anal penetration.", 2500, "Special", ["first_penetration"]], ["warming_up", "Warming Up", "An anal session lasting 15 or more minutes in one day.", 500, "Special", ["first_penetration"]], ["endurance", "Held Open", "An anal session lasting 30 or more minutes in one day.", 1500, "Special", ["warming_up"]], ["marathon", "Used Like a Hole", "An anal session lasting 60 or more minutes in one day.", 5000, "Special", ["endurance"]], ["ultra_marathon", "Two Hours a Hole", "An anal session lasting 120 or more minutes in one day.", 15000, "Special", ["marathon"]], ["first_machine_ride", "First Machine Ride", "Sex machine full-speed minutes logged for the first time.", 250, "Special", []], ["warm_up", "Full Throttle", "Sex machine at full speed for 5 or more minutes in one day.", 1500, "Special", ["first_machine_ride"]], ["full_throttle", "Runaway Train", "Sex machine at full speed for 10 or more minutes in one day.", 5000, "Special", ["warm_up"]], ["redline", "Screaming, No Mercy", "Sex machine at full speed for 20 or more minutes in one day.", 10000, "Special", ["full_throttle"]], ["machine_hour", "All Gas No Brakes", "60 cumulative minutes with the sex machine at full speed.", 5000, "Special", ["full_throttle"]], ["machine_marathon", "Machine's Favorite Toy", "300 cumulative minutes with the sex machine at full speed.", 20000, "Special", ["machine_hour"]], ["machine_royalty", "Machine Royalty", "600 cumulative minutes with the sex machine at full speed.", 30000, "Special", ["machine_marathon"]], ["double_day", "Greedy Girl", "2 sissygasms in one day.", 1000, "Special", ["sissygasm_1"]], ["triple_day", "Shameless Triple", "3 sissygasms in one day.", 3000, "Special", ["double_day"]], ["sissy_streak_3", "Hat Trick", "A sissygasm on each of 3 consecutive days.", 1500, "Special", ["sissygasm_1"]], ["sissy_streak_7", "7 Gold Stars", "A sissygasm on each of 7 consecutive days.", 7500, "Special", ["sissy_streak_3"]], ["sissy_streak_14", "Daily Finishing Addict", "A sissygasm on each of 14 consecutive days.", 15000, "Special", ["sissy_streak_7"]], ["regular_sissy", "Monthly Little Habit", "A sissygasm in each of 3 consecutive calendar months.", 2500, "Special", ["sissygasm_1"]], ["half_year_sissy", "Six Monthly Finishes", "A sissygasm in each of 6 consecutive calendar months.", 6000, "Special", ["regular_sissy"]], ["every_month_sissy", "Every Single Month", "At least one sissygasm in every calendar month of a single year, January through December.", 12000, "Special", ["half_year_sissy"]], ["dry_month", "Denied and Desperate", "A full calendar month with zero sissygasms and every day of the month logged.", 3000, "Special", []], ["dry_spell", "Thirty Days Denied", "30 consecutive logged days with no sissygasm.", 2500, "Special", ["dry_month"]], ["long_dry_spell", "Ninety Days Frustrated", "90 consecutive logged days with no sissygasm.", 10000, "Special", ["dry_spell"]], ["anal_week", "Open Every Day", "Anal penetration on each of 7 consecutive days.", 5000, "Special", ["marathon"]], ["sissygasm_1", "First Little Sissygasm", "Your first sissygasm.", 250, "Special", []], ["sissygasm_10", "Ten Desperate Finishes", "10 sissygasms in total.", 1000, "Special", ["sissygasm_1"]], ["sissygasm_50", "Fifty Little Finishes", "50 sissygasms in total.", 5000, "Special", ["sissygasm_10"]], ["sissygasm_100", "Hundred-Time Sissy", "100 sissygasms in total.", 15000, "Special", ["sissygasm_50"]], ["perfect_week", "Obedient Logger", "7 consecutive days logged, none missed.", 250, "Devotion", []], ["perfect_month", "Perfect Obedience", "30 consecutive days logged, none missed.", 1500, "Devotion", ["perfect_week"]], ["perfect_quarter", "Under Constant Watch", "90 consecutive days logged, none missed.", 5000, "Devotion", ["perfect_month"]], ["perfect_year", "Perfect Submission", "365 consecutive days logged, none missed.", 25000, "Devotion", ["perfect_quarter"]], ["first_locked_day", "First Locked Day", "Locked the full 24 hours for the first time.", 250, "Chastity", []], ["streak_7", "Good Girl Week", "Hold a 7-day Good Girl Streak.", 500, "Chastity", ["first_locked_day"]], ["streak_30", "Good Girl Month", "Hold a 30-day Good Girl Streak.", 2500, "Chastity", ["streak_7"]], ["streak_90", "Good Girl Season", "Hold a 90-day Good Girl Streak.", 7500, "Chastity", ["streak_30"]], ["streak_180", "Good Girl Half-Year", "Hold a 180-day Good Girl Streak.", 15000, "Chastity", ["streak_90"]], ["streak_365", "Good Girl Year", "Hold a 365-day Good Girl Streak.", 40000, "Chastity", ["streak_180"]], ["locked_solid_30", "Sealed for a Month", "30 consecutive full-24-hour locked days.", 3000, "Chastity", ["streak_30"]], ["locked_solid_100", "Hundred Days Sealed", "100 consecutive full-24-hour locked days.", 10000, "Chastity", ["locked_solid_30"]], ["first_padded_day", "First Padded Day", "Diapered for 12 or more hours in one day, for the first time.", 250, "Diaper", []], ["padded_week", "Helpless Baby", "7 consecutive days diapered over 12 hours.", 500, "Diaper", ["first_padded_day"]], ["padded_month", "Month in Diapers", "30 consecutive days diapered over 12 hours.", 3000, "Diaper", ["padded_week"]], ["padded_100", "Hundred Days Padded", "100 days diapered over 12 hours, in total.", 5000, "Diaper", ["padded_month"]], ["padded_round_clock", "Day and Night Diapered", "Diaper worn for 24 hours in one day.", 1500, "Diaper", ["first_padded_day"]], ["first_plug", "First Plug", "Butt plug worn for the first time (Daily Log Extras).", 250, "Special", []], ["plugged_all_day", "Plugged All Day", "Butt plug worn for 8 or more hours in one day.", 2500, "Special", ["first_plug"]], ["first_outfit", "First Outfit", "Maid outfit worn for the first time (Daily Log Extras).", 250, "Devotion", []], ["maid_on_duty", "Maid on Duty", "Maid outfit worn for 4 or more hours in one day.", 1500, "Devotion", ["first_outfit"]], ["wet_diaper", "Wet Her Diaper", "Wet diaper logged in the Daily Log Extras.", 1500, "Diaper", ["first_padded_day"]], ["slept_diapered", "Slept Diapered", "Slept diapered, logged in the Daily Log Extras.", 1500, "Diaper", ["first_padded_day"]], ["came_in_pampers", "Came in Her Pampers", "A sissygasm on a day a diaper was worn.", 2500, "Diaper", ["first_padded_day", "sissygasm_1"]], ["came_in_diaper", "Came in Her Diaper", "A sissygasm on a day diapered over 12 hours.", 3000, "Diaper", ["came_in_pampers", "padded_week"]], ["came_while_locked", "Came While Locked", "A sissygasm on a full-24-hour locked day.", 3000, "Chastity", ["streak_7", "sissygasm_1"]], ["no_unlocks_month", "No Unlocks at All", "A full calendar month logged every day with zero unlocked periods.", 4000, "Conduct", []], ["locked_valentines", "Lonely on Valentine's", "Locked the full 24 hours on February 14.", 2000, "Chastity", ["first_locked_day"]], ["locked_christmas", "Locked Up for Christmas", "Locked the full 24 hours on December 25.", 2000, "Chastity", ["first_locked_day"]], ["locked_new_year", "Still Sealed Shut", "Locked the full 24 hours on January 1.", 2000, "Chastity", ["first_locked_day"]], ["leap_day_sissy", "Leap Day Sissygasm", "A sissygasm on February 29.", 3000, "Special", ["sissygasm_1"]], ["first_day_obedience", "Obedient From Day One", "An entry logged on January 1, 2027, the very first day.", 1000, "Devotion", ["perfect_week"]], ["sealed_and_plugged", "Sealed and Plugged", "Locked the full 24 hours with a butt plug worn 4 or more hours the same day.", 3500, "Special", ["plugged_all_day", "first_locked_day"]], ["first_toy", "First Toy", "A dildo size logged for the first time (largest dildo length or girth in the Daily Log Extras).", 250, "Toys", []], ["dildo_length_5", "Five Inches Deep", "Took a dildo 5 or more inches deep (largest dildo length in the Daily Log Extras).", 500, "Toys", ["first_toy"]], ["dildo_length_6", "Six Inches Deep", "Took a dildo 6 or more inches deep (largest dildo length in the Daily Log Extras).", 1000, "Toys", ["dildo_length_5"]], ["dildo_length_7", "Seven Inches Deep", "Took a dildo 7 or more inches deep (largest dildo length in the Daily Log Extras).", 2000, "Toys", ["dildo_length_6"]], ["dildo_length_8", "Eight Inches Deep", "Took a dildo 8 or more inches deep (largest dildo length in the Daily Log Extras).", 3500, "Toys", ["dildo_length_7"]], ["dildo_length_9", "Nine Inches Deep", "Took a dildo 9 or more inches deep (largest dildo length in the Daily Log Extras).", 5500, "Toys", ["dildo_length_8"]], ["dildo_length_10", "Ten Inches Deep", "Took a dildo 10 or more inches deep (largest dildo length in the Daily Log Extras).", 8000, "Toys", ["dildo_length_9"]], ["dildo_length_12", "A Full Foot Deep", "Took a dildo 12 or more inches deep — a full foot (largest dildo length in the Daily Log Extras).", 15000, "Toys", ["dildo_length_10"]], ["dildo_girth_4", "Four Inches Around", "Took a dildo 4 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 500, "Toys", ["first_toy"]], ["dildo_girth_5", "Five Inches Around", "Took a dildo 5 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 1500, "Toys", ["dildo_girth_4"]], ["dildo_girth_6", "Six Inches Around", "Took a dildo 6 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 3500, "Toys", ["dildo_girth_5"]], ["dildo_girth_7", "Stretched Wide Open", "Took a dildo 7 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 7500, "Toys", ["dildo_girth_6"]], ["dildo_girth_8", "Gaping Wide", "Took a dildo 8 or more inches around in girth (largest dildo girth in the Daily Log Extras).", 15000, "Toys", ["dildo_girth_7"]], ["big_and_thick", "Big and Thick", "Took a dildo 8 or more inches deep and 6 or more inches around in girth, logged the same day.", 10000, "Toys", ["dildo_length_8", "dildo_girth_6"]]];
 function originals(){
  const got={},run={},months={},es=data.entries.filter(e=>e.date<today()).sort((a,b)=>a.date.localeCompare(b.date));
@@ -489,48 +491,12 @@ function live(){
  const sum=l=>l.reduce((a,x)=>a+hours(x),0),all=done.length*24+gone;
  return{share:all?Math.round((sum(done)+gone-off)/all*100):0,sealed:Math.floor(sum(done.filter(x=>x.date.startsWith(y)))+gone-off)};
 }
-const GRAPHS={lock:'Lock hours',counts:'Sissygasms & sissygasms',race:'You vs average man',split:'Locked vs unlocked',time:'Unlock times',week:'Weekdays',points:'Points',year:'Year map'};
-let range=30,CH={};
-function plot(id,title,labels,series,kind){
- CH[id]={labels,series};const n=labels.length,W=300,H=130;
- const max=Math.max(1,...labels.map((_,i)=>kind==='bar'?series.reduce((a,s)=>a+s.v[i],0):Math.max(...series.map(s=>Math.abs(s.v[i])))));
- const low=kind==='line'?Math.min(0,...series.flatMap(s=>s.v)):0,X=i=>n>1?i*W/(n-1):W/2,Y=v=>H-(v-low)/(max-low)*(H-8);
- let art='';
- if(kind==='bar'){const w=W/n,base=labels.map(()=>H);series.forEach(s=>s.v.forEach((v,i)=>{if(!v)return;const h=v/max*(H-8);base[i]-=h;art+=`<rect x="${i*w+w*.18}" y="${base[i]}" width="${w*.64}" height="${h}" rx="${Math.min(4,w*.3)}" fill="${s.c}"/>`}))}
- else series.forEach((s,k)=>{const line=s.v.map((v,i)=>`${i?'L':'M'}${X(i)} ${Y(v)}`).join('');art+=`<defs><linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${s.c}" stop-opacity=".45"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient></defs><path d="${line}L${X(n-1)} ${H}L${X(0)} ${H}Z" fill="url(#${id}${k})"/><path class="draw" pathLength="1" d="${line}" fill="none" stroke="${s.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`});
- return`<div class="card graph"><h3>${title}</h3><p class="tip">Touch and slide for details</p><svg class="plot" data-c="${id}" data-kind="${kind}" viewBox="0 -4 ${W} ${H+8}" preserveAspectRatio="none">${art}<line class="guide" y1="0" y2="${H}" x1="-9" x2="-9"/></svg><div class="axis"><span>${labels[0]}</span><span>${labels[Math.floor(n/2)]}</span><span>${labels[n-1]}</span></div><div class="keyline">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div></div>`;
-}
 function stats(){
- const L=live(),done=finished(),s=score(),y=new Date().getFullYear(),off=data.hidden||[];
- const days=[...Array(30)].map((_,i)=>shift(today(),i-30)),months=[...Array(12)].map((_,i)=>`${y}-${pad(i+1)}`);
- const keys=range===30?days:months,labels=keys.map(k=>range===30?date(k).toLocaleDateString(undefined,{month:'short',day:'numeric'}):new Date(y,+k.slice(5)-1).toLocaleDateString(undefined,{month:'short'}));
- const per=f=>keys.map(k=>Math.round(done.filter(e=>e.date.startsWith(k)).reduce((a,e)=>a+f(e),0)*10)/10);
- const cum=v=>v.reduce((a,x)=>[...a,(a.at(-1)||0)+x],[]);
- const hoursAt=[...Array(24)].map((_,h)=>done.filter(e=>e.status!=='locked_all'&&clock(e.unlockStart)<h+1&&(clock(e.unlockEnd)||24)>h).length);
- const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
- const make={
-  lock:()=>plot('lock','Lock hours',labels,[{n:'Hours locked',c:'#ff3f9a',v:per(hours)}],'line'),
-  counts:()=>plot('counts','Sissygasms & sissygasms',labels,[{n:'Sissygasms',c:'#ff3f9a',v:per(e=>num(e.sissygasms))},{n:'Org\u0061sms locked',c:'#8f7cf0',v:per(e=>num(e.lockedOrgasms))},{n:'Org\u0061sms unlocked',c:'#1fc7c7',v:per(e=>num(e.unlockedOrgasms))}],'bar'),
-  race:()=>plot('race','You vs average man',labels,[{n:'Average man',c:'#8f7cf0',v:cum(keys.map(k=>Math.round(done.filter(e=>e.date.startsWith(k)).length*RATE/30.4*10)/10))},{n:'You',c:'#ff3f9a',v:cum(per(total))}],'line'),
-  split:()=>{const a=done.reduce((t,e)=>t+hours(e),0),all=done.length*24,p=all?Math.round(a/all*100):0;return`<div class="card graph"><h3>Locked vs unlocked</h3><div class="donut" style="--p:${p}"><b>${p}%</b></div><div class="keyline"><span><i style="background:#ff3f9a"></i>${Math.round(a)} h locked</span><span><i style="background:#1fc7c7"></i>${Math.round(all-a)} h unlocked</span></div></div>`},
-  time:()=>plot('time','Unlock times of day',hoursAt.map((_,h)=>`${h%12||12} ${h<12?'AM':'PM'}`),[{n:'Days unlocked in this hour',c:'#1fc7c7',v:hoursAt}],'bar'),
-  week:()=>plot('week','Average locked hours by weekday',dayNames,[{n:'Hours',c:'#c25ad8',v:dayNames.map((_,d)=>{const l=done.filter(e=>date(e.date).getDay()===d);return l.length?Math.round(l.reduce((a,e)=>a+hours(e),0)/l.length*10)/10:0})}],'bar'),
-  points:()=>plot('points','Points from daily logs',labels,[{n:'Running total',c:'#e8a13a',v:cum(keys.map(k=>Object.entries(s.days).filter(([d])=>d<today()&&d.startsWith(k)).reduce((a,[,p])=>a+p,0)))}],'line'),
-  year:()=>{let dots='';for(let i=0;i<12;i++){dots+=`<span>${'JFMAMJJASOND'[i]}</span>`;for(let n=1;n<=31;n++){const d=new Date(y,i,n),k=iso(d),h=k<today()?hours(map.get(k)):0;dots+=d.getMonth()===i?`<i style="${h?`background:rgba(232,52,139,${.2+h/30})`:''}"></i>`:'<b></b>'}}return`<div class="card graph"><h3>Your year</h3><div class="year">${dots}</div></div>`}
- };
+ const L=live(),done=finished(),s=score(),y=new Date().getFullYear();
  return head('Your progress','Stats')+`<div class="card hero"><div class="ring" id="lring" style="--p:${L.share}"><div><b id="pct">${L.share}</b><span>% locked</span></div></div><div><h3>Live</h3><p><span id="sealed">${L.sealed.toLocaleString()}</span> hours sealed in ${y}</p></div></div>
  <div class="tiles"><div class="card"><b>${s.run}</b><small>streak</small></div><div class="card"><b>${s.best}</b><small>best</small></div><div class="card"><b>${done.length}</b><small>logged</small></div></div>
- <div class="card vs"><div><b>${done.reduce((a,e)=>a+total(e),0)}</b>Your total</div><div><b>${Math.round(done.length*RATE/30.4)}</b>Average man’s org\u0061sms</div><p class="dim" style="grid-column:1/-1;margin:8px 0 0">Completed days only, at ${RATE} a month.</p></div>
- <div class="chips">${Object.entries(GRAPHS).map(([k,v])=>`<button data-g="${k}" aria-pressed="${!off.includes(k)}">${v}</button>`).join('')}</div>
- <div class="seg2"><button data-r="30" aria-pressed="${range===30}">30 days</button><button data-r="12" aria-pressed="${range===12}">This year</button></div>
- ${Object.keys(GRAPHS).filter(k=>!off.includes(k)).map(k=>make[k]()).join('')}`;
+ <div class="card vs"><div><b>${done.reduce((a,e)=>a+total(e),0)}</b>Your total</div><div><b>${Math.round(done.length*RATE/30.4)}</b>Average man’s org\u0061sms</div><p class="dim" style="grid-column:1/-1;margin:8px 0 0">Completed days only, at ${RATE} a month.</p></div>`;
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-g],[data-r]');if(!b)return;
- if(b.dataset.r){range=+b.dataset.r;render()}else{const k=b.dataset.g,off=data.hidden||[];data.hidden=off.includes(k)?off.filter(x=>x!==k):[...off,k];save()}});
-const scrub=ev=>{const p=ev.target.closest?.('.plot');if(!p)return;const{labels,series}=CH[p.dataset.c],r=p.getBoundingClientRect(),f=Math.max(0,Math.min(.999,(ev.clientX-r.left)/r.width)),bar=p.dataset.kind==='bar',n=labels.length;
- const i=bar?Math.floor(f*n):Math.round(f*(n-1)),x=bar?(i+.5)*300/n:i*300/(n-1);p.querySelector('.guide').setAttribute('x1',x);p.querySelector('.guide').setAttribute('x2',x);
- p.parentElement.querySelector('.tip').textContent=`${labels[i]} · ${series.map(s=>`${s.n}: ${s.v[i].toLocaleString()}`).join(' · ')}`};
-document.addEventListener('pointerdown',scrub);document.addEventListener('pointermove',scrub);
 setInterval(()=>{if(tab!=='Stats')return;const L=live();$('pct').textContent=L.share;$('sealed').textContent=L.sealed.toLocaleString();$('lring').style.setProperty('--p',L.share)},30000);
 // ---- Month / year switch on the calendar, and a refresh when midnight passes ----
 let yearView=false;
@@ -556,5 +522,115 @@ const monthMove=act.prev;
 for(const [k,n] of [['prev',-1],['next',1]])act[k]=()=>{cur=new Date(cur.getFullYear()+(yearView?n:0),cur.getMonth()+(yearView?0:n),1,12);render()};
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-view]');if(b){yearView=b.dataset.view==='year';render()}});
 let shown=today();setInterval(()=>{if(shown!==today()){shown=today();render()}},15000);
+// Minimal animated GIF writer (256-colour palette, LZW, loops forever).
+function makeGif(frames,w,h,delay){
+ const count=new Map(),key=(p,i)=>(p[i]>>3)<<10|(p[i+1]>>3)<<5|p[i+2]>>3;
+ for(const p of frames)for(let i=0;i<p.length;i+=4){const k=key(p,i);let v=count.get(k);if(!v)count.set(k,v=[0,0,0,0]);v[0]++;v[1]+=p[i];v[2]+=p[i+1];v[3]+=p[i+2]}
+ const all=[...count.values()].sort((a,b)=>b[0]-a[0]).map(v=>[1,2,3].map(j=>Math.round(v[j]/v[0]))),pal=[],rest=[];
+ for(const q of all){if(pal.length<256&&pal.every(p=>(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2>220))pal.push(q);else rest.push(q)}
+ pal.push(...rest.slice(0,256-pal.length));
+ const near=new Map();
+ for(const[k,v]of count){let best=0,bd=1e9;pal.forEach((q,i)=>{const d=(q[0]-v[1]/v[0])**2+(q[1]-v[2]/v[0])**2+(q[2]-v[3]/v[0])**2;if(d<bd){bd=d;best=i}});near.set(k,best)}
+ const out=[],word=n=>out.push(n&255,n>>8),str=s=>{for(const ch of s)out.push(ch.charCodeAt(0))};
+ str('GIF89a');word(w);word(h);out.push(0xf7,0,0);
+ for(let i=0;i<256;i++)out.push(...(pal[i]||[0,0,0]));
+ out.push(0x21,0xff,11);str('NETSCAPE2.0');out.push(3,1,0,0,0);
+ for(const p of frames){
+  out.push(0x21,0xf9,4,4);word(delay);out.push(0,0,0x2c);word(0);word(0);word(w);word(h);out.push(0,8);
+  const bytes=[];let buf=0,bits=0,size=9,next=258,dict=new Map();
+  const emit=code=>{buf|=code<<bits;bits+=size;while(bits>=8){bytes.push(buf&255);buf>>=8;bits-=8}};
+  emit(256);let prev=near.get(key(p,0));
+  for(let i=4;i<p.length;i+=4){
+   const px=near.get(key(p,i)),k=prev<<8|px,hit=dict.get(k);
+   if(hit!==undefined){prev=hit;continue}
+   emit(prev);
+   if(next<4096){if(next===1<<size)size++;dict.set(k,next++)}else{emit(256);dict=new Map();size=9;next=258}
+   prev=px;
+  }
+  emit(prev);emit(257);if(bits)bytes.push(buf&255);
+  for(let i=0;i<bytes.length;i+=255){const part=bytes.slice(i,i+255);out.push(part.length);for(const b of part)out.push(b)}
+  out.push(0);
+ }
+ out.push(0x3b);return new Uint8Array(out);
+}
+function skin(x,box,kinds,px,py,w,t,part=.5){
+ const kind=kinds[0],wave=Math.sin(t*2*Math.PI);
+ const grad=(cols,shift=0)=>{const g=x.createLinearGradient(px-w*shift,py-w*shift,px+w*(2-shift)-w,py+w*(2-shift)-w);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));return g};
+ const fill=(s,X=px,Y=py,W=w,H=w)=>{x.fillStyle=s;x.fillRect(X,Y,W,H)};
+ const dot=(X,Y,r,c)=>{x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=c;x.fill()};
+ const dots=(gap,r,c,off=0)=>{for(let i=off+gap/3;i<w;i+=gap)for(let j=gap/3;j<w;j+=gap)dot(px+i,py+j,r,c)};
+ const stripes=(gap,width,c,angle)=>{x.save();x.translate(px+w/2,py+w/2);x.rotate(angle);x.fillStyle=c;for(let i=-w;i<w;i+=gap)x.fillRect(i,-w,width,w*2);x.restore()};
+ x.save();box(px,py,w,w,w*.22);x.clip();
+ if(kinds.length>1){kinds.forEach((k,i)=>{x.beginPath();x.fillStyle=MIX[k];const a=i*2*w/kinds.length,b=(i+1)*2*w/kinds.length;x.moveTo(px+a,py);x.lineTo(px+b,py);x.lineTo(px+b-w,py+w);x.lineTo(px+a-w,py+w);x.fill()})}
+ else if(kind==='full'){fill(grad(['#ffd1e8','#ff8cc6','#f7a8ff','#ffc2d9']));dot(px+w*.3,py+w*.25,w*.07,'rgba(255,255,255,.8)')}
+ else if(kind==='part'){fill('#fff6ee');dots(w*.15,w*.022,'#ffc9b0');fill(grad(['#ffc48c','#ff9a8b']),px,py+w*(1-part),w,w*part)}
+ else if(kind==='free'){for(let i=0;i<24;i++){x.beginPath();x.moveTo(px+w/2,py+w/2);x.arc(px+w/2,py+w/2,w,i*Math.PI/12,(i+1)*Math.PI/12);x.fillStyle=i%2?'#3fe0e0':'#eafffd';x.fill()}}
+ else if(kind==='ruin')fill(grad(['#3b0a6b','#8a1fa8','#e0379a','#ff8a7a']));
+ else if(kind==='try'){fill(grad(['#fff07a','#ffd11a','#ffb000']));dots(w*.22,w*.027,'#fff');dots(w*.29,w*.027,'#ff7ab8',w*.1)}
+ else if(kind==='edge'){fill(grad(['#ff7a2f','#d1451b','#8a2412']));stripes(w*.16,w*.045,'rgba(255,220,150,.35)',.45)}
+ else if(kind==='missed'){fill(grad(['#2a1426','#0d070d']));dots(w*.11,w*.016,'#6b4a66')}
+ else if(kind==='fail'){fill('#4a0b1c');stripes(w*.21,w*.04,'#7a1730',.8);stripes(w*.21,w*.07,'#2a0610',-.8)}
+ else if(kind==='health')fill(grad(['#f0fff8','#c5eedd']));
+ else if(kind==='hit'){fill(grad(['#ff1493','#ff8ac9','#ffe0f1','#ff4fb0','#f78bff','#ffc1dd','#ff1493'],.5+.4*wave))}
+ else if(kind==='cold'){fill(grad(['#041a4d','#0a3fb0','#16b8d9','#4b2fc4','#062a75','#1d7fe0','#041a4d'],.5+.4*wave))}
+ else fill('#fff');
+ if(kind==='hit'){for(let i=0;i<4;i++){const p=(t+i/4)%1;x.globalAlpha=Math.min(1,p*5)*(1-p);x.beginPath();x.arc(px+w/2,py+w/2,w*.75*p,0,7);x.strokeStyle='#ff2f9a';x.lineWidth=w*.08;x.stroke();x.strokeStyle='#fff';x.lineWidth=w*.035;x.stroke()}x.globalAlpha=1}
+ if(kind==='cold')ice(x,px,py,w,t);
+ if(kind==='cold'){x.translate(px+w/2,py+w/2);x.rotate(t*Math.PI/3);x.strokeStyle='#e8f8ff';x.lineWidth=w*.04;x.lineCap='round';x.scale(w*.028,w*.028);x.lineWidth=1.7;for(let i=0;i<3;i++){x.stroke(new Path2D('M0-10V10M-3-8L0-5L3-8M-3 8L0 5L3 8'));x.rotate(Math.PI/3)}}
+ if(kind==='health'){const beat=t<.12?1+t*1.8:t<.24?1.22-(t-.12)*1.8:t<.36?1+(t-.24):t<.48?1.12-(t-.36):1,s=w*.025*beat;x.translate(px+w/2,py+w/2);x.scale(s,s);x.translate(-12,-12);x.fillStyle='#e0102f';x.fill(new Path2D('M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'))}
+ x.restore();
+}
+// ---- Calendar pictures: month or year, as PNG or animated GIF ----
+function paint(t,scale){
+ const y=cur.getFullYear(),months=yearView?[...Array(12).keys()]:[cur.getMonth()],S=yearView?36:104,cols=yearView?3:1,mw=S*7,mh=S*6+56;
+ const W=cols*mw+(cols+1)*28,H=176+Math.ceil(months.length/cols)*(mh+12)+70,c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
+ const x=c.getContext('2d',{willReadFrequently:true});x.scale(scale,scale);
+ const box=(px,py,w,h,r)=>{x.beginPath();x.roundRect(px,py,w,h,r)};
+ const text=(s,px,py,size,color='#3d1533',align='center')=>{x.font=`600 ${size}px Outfit,sans-serif`;x.fillStyle=color;x.textAlign=align;x.textBaseline='middle';x.fillText(s,px,py)};
+ const bg=x.createLinearGradient(0,0,W,H);['#ffe0f1','#fff6f8','#e6e4ff'].forEach((k,i)=>bg.addColorStop(i/2,k));x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const img=document.querySelector('.avatar img');
+ if(img?.complete&&img.naturalWidth&&(img.src.startsWith('data:')||location.protocol==='https:')){x.save();x.beginPath();x.arc(W/2,62,44,0,7);x.clip();x.drawImage(img,W/2-44,18,88,88);x.restore()}
+ let size=30;do x.font=`600 ${size}px Outfit,sans-serif`;while(x.measureText(data.name||'').width>W-40&&--size>10);
+ if(data.name)text(data.name,W/2,128,size);
+ text(yearView?String(y):cur.toLocaleDateString(undefined,{month:'long',year:'numeric'}),W/2,160,24,'#c0136b');
+ months.forEach((m,n)=>{
+  const ox=28+(n%cols)*(mw+28),oy=188+Math.floor(n/cols)*(mh+12),top=oy+(yearView?46:24);
+  if(yearView)text(new Date(y,m).toLocaleString(undefined,{month:'long'}),ox+mw/2,oy+10,18);
+  [...'MTWTFSS'].forEach((w,i)=>text(w,ox+i*S+S/2,top-10,yearView?11:14,'#93718a'));
+  const off=(new Date(y,m,1).getDay()+6)%7;
+  for(let day=1;day<=new Date(y,m+1,0).getDate();day++){
+   const d=iso(new Date(y,m,day)),k=cls(d),i=off+day-1,px=ox+(i%7)*S+3,py=top+Math.floor(i/7)*S+3,w=S-6;
+   x.save();skin(x,box,[k&&k!=='pending'?k:'none'],px,py,w,t,Math.min(1,hours(map.get(d))/24));
+   if(k==='pending'){box(px,py,w,w,w*.22);x.setLineDash([4,3]);x.strokeStyle='#e8348b';x.lineWidth=2;x.stroke()}
+   text(day,px+w*.24,py+w*.22,w*.24,['cold','missed'].includes(k)?'#fff':'#3d1533');
+   if(map.get(d)?.hygiene){x.beginPath();x.arc(px+w*.8,py+w*.8,w*.08,0,7);x.fillStyle='#000';x.fill()}
+   x.restore();
+  }
+ });
+ const keys=[['full','Locked'],['part','Part day'],['free','Unlocked'],['hit','Sissygasm'],['health','Health'],['cold','Frozen'],['missed','Missed']],kw=(W-24)/4;
+ keys.forEach(([k,label],i)=>{const lx=16+(i%4)*kw,ly=H-58+Math.floor(i/4)*26;x.save();skin(x,box,[k],lx,ly,19,.3,.5);x.restore();text(label,lx+25,ly+10,14,'#3d1533','left')});
+ return c;
+}
+let ready;
+$('sharego').onclick=async()=>{
+ if(navigator.canShare?.({files:[ready]}))try{await navigator.share({files:[ready]});$('share').close()}catch{}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(ready);a.download=ready.name;a.click();$('share').close()}
+};
+async function exportCalendar(type){
+ $('share').showModal();$('sharego').disabled=true;$('sharemsg').textContent=type==='gif'?'Making your GIF. This can take a while…':'Making your picture…';
+ await document.fonts?.ready;await new Promise(r=>setTimeout(r,80));
+ try{
+  let blob;
+  if(type==='png')blob=await new Promise(r=>paint(.15,yearView?2.5:3).toBlob(r));
+  else{const build=s=>{let w,h;const frames=[...Array(16).keys()].map(i=>{const c=paint(i/16,s);w=c.width;h=c.height;const p=c.getContext('2d').getImageData(0,0,w,h).data;c.width=c.height=0;return p});return makeGif(frames,w,h,10)};
+   try{blob=new Blob([build(yearView?1:1.5)])}catch{blob=new Blob([build(1)])}}
+  ready=new File([blob],`calendar-${iso(cur).slice(0,yearView?4:7)}.${type}`,{type:'image/'+type});
+  $('sharemsg').textContent='Your file is ready.';$('sharego').disabled=false;
+ }catch(err){console.error(err.stack);$('sharemsg').textContent='This device could not make that file. Try PNG or month view.'}
+}
+const noExport=calendar;
+calendar=function(){return noExport()+'<div class="card row" style="justify-content:center"><button data-x="png">Export PNG</button><button data-x="gif">Export GIF</button></div>'};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(b)exportCalendar(b.dataset.x)});
+$('shareno').onclick=()=>$('share').close();
 render();
 </script></body></html>
