@@ -64,6 +64,12 @@ button:not(.go,.fab,.day,nav button,.bars button),input,textarea,.tp select,.ste
 [data-dark] .card,[data-dark] nav{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border-color:rgba(255,255,255,.18);box-shadow:0 14px 40px -16px #000}[data-dark] .hero{background:linear-gradient(135deg,rgba(210,40,130,.65),rgba(90,70,200,.6))}
 [data-dark] dialog{background:rgba(38,18,31,.88)}[data-dark] .donut b{background:#2a1426}
 .yeargrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-top:14px}.yeargrid b{font-size:13px}.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:4px}.day.mini{padding:0;border-radius:6px;min-height:0}.day.mini .dot{width:3px;height:3px;right:1px;bottom:1px}.day.mini s,.day.mini u{display:none}
+/* Year view: every date visible (fixed height so no browser can collapse a tile) */
+.day.mini{display:grid;place-items:center;aspect-ratio:auto;height:24px;width:100%;line-height:1}.day.mini span{font-size:10px;font-weight:600}
+.day.mini:disabled{background:rgba(255,255,255,.55);color:#9a7890;opacity:1}
+.day.mini.cold:disabled{color:#fff}
+.day.mini.health{color:#c00d2a!important;box-shadow:inset 0 0 0 2px #e0102f}
+[data-dark] .day.mini:disabled{background:rgba(255,255,255,.08);color:#c9a2bd}
 
 /* New day designs */
 .day.full,.k.full{background:radial-gradient(circle at 30% 25%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#ffd1e8,#ff8cc6 45%,#f7a8ff 75%,#ffc2d9)!important;color:#5a1038!important}
@@ -536,7 +542,7 @@ calendar=function(){
   const y=cur.getFullYear(),grids=[...Array(12)].map((_,m)=>{
    let g='<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7);
    for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=iso(new Date(y,m,n)),c=cls(d);
-    g+=`<button class="day mini ${c}" data-d="${d}" style="--f:${hours(map.get(d))/.24}%" ${d>today()&&c!=='cold'?'disabled':''} aria-label="${d} ${c}">${map.get(d)?.hygiene?'<i class="dot"></i>':''}</button>`}
+    g+=`<button class="day mini ${c}" data-d="${d}" style="--f:${hours(map.get(d))/.24}%" ${d>today()&&c!=='cold'?'disabled':''} aria-label="${d} ${c}"><span>${n}</span>${map.get(d)?.hygiene?'<i class="dot"></i>':''}</button>`}
    return`<div><b>${new Date(y,m).toLocaleString(undefined,{month:'short'})}</b><div class="mgrid">${g}</div></div>`}).join('');
   // Reuse the month page (header, timer, legend) and swap in the twelve months.
   const box=document.createElement('div');box.innerHTML=monthView();
